@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Queries with Responsive Images</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            background-color: #fff;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px;
+            border-bottom: 2px solid #ddd;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #333;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        article {
+            background-color: #dee98a;
+            padding: 20px;
+            flex: 3;
+            min-width: 250px;
+        }
+
+        article h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        article p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container p {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        aside {
+            background-color: #ed92af;
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        aside h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        aside p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        footer {
+            background-color: #fff;
+            padding: 20px;
+            border-top: 2px solid #ddd;
+            color: #666;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+
+            article {
+                order: 2;
+            }
+
+            aside {
+                order: 1;
+                width: 100%;
+            }
+
+            footer {
+                display: none;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (min-width: 769px) {
+            main {
+                flex-direction: row;
+            }
+
+            article {
+                order: 2;
+            }
+
+            aside {
+                order: 1;
+            }
+
+            footer {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>This is Media Queries Task with Responsive Images</h1>
+        </header>
+
+        <main>
+            <aside>
+                <h3>Sidebar Content</h3>
+                <p>This is sidebar content - it shows on left on desktops, on bottom on phones</p>
+                
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1ZzmcMtexvfAmgReq3kfnw0ZOXzlZ-flKxQ&s" alt="Responsive Image 1">
+                    <p>Image 1: Scales dynamically with container width</p>
+                </div>
+                
+                <p>This is sidebar content - it shows on left on desktops, on bottom on phones</p>
+                <p>This is sidebar content - it shows on left on desktops, on bottom on phones</p>
+            </aside>
+
+            <article>
+                <h2>Main Content</h2>
+                <p>This is main content - it shows on right on desktops, on bottom on phones</p>
+                
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThxq1ZNgwiE8SeLYCFhMAPtuu84FJU6Od87g&s" alt="Responsive Image 2">
+                    <p>Image 2: Scales to fit the article width</p>
+                </div>
+                
+                <p>This is main content - it shows on right on desktops, on bottom on phones</p>
+                
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTcmwIcGkOMcMFci7mBXsVLUKK-fXqKpT9Sw&s" alt="Responsive Image 3">
+                    <p>Image 3: Also scales responsively with the page</p>
+                </div>
+                
+                <p>This is main content - it shows on right on desktops, on bottom on phones</p>
+                <p>This is main content - it shows on right on desktops, on bottom on phones</p>
+            </article>
+        </main>
+
+        <footer>
+            <p>This is the footer - it shows only on desktops</p>
+        </footer>
+    </div>
+</body>
+</html>
